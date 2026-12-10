@@ -21,7 +21,7 @@
 
 [**VOOL**](https://github.com/Parad0x-Labs/vool) is a free, MIT-licensed personal agent that runs on your computer. It reads your projects, edits files, runs tests, researches the web and remembers what matters for next time. Start on a local model with no account or cloud key, or bring your own provider.
 
-- **Gets more right.** On 250 sealed tasks against Hermes Agent 1.0, same model, graded blind: 203 to 151 on Claude Haiku 5.5, 204 to 112 on GPT 6 Luna, 209 to 180 on Claude Sonnet 5.5. Hermes Agent was better at memory, and cheaper on a direct Claude key. [Every run, including the losses](https://github.com/Parad0x-Labs/vool/blob/main/docs/benchmarks/README.md)
+- **Gets more right.** On 250 sealed tasks against Hermes Agent 1.0, same model, graded blind: 203 to 151 on Claude Haiku 5.5, 204 to 112 on GPT 6 Luna, 209 to 180 on Claude Sonnet 5.5. VOOL never acted on a change without asking; Hermes Agent did 26 to 30 times per run. [Every run and every number](https://github.com/Parad0x-Labs/vool/blob/main/docs/benchmarks/README.md)
 - **You stay in charge.** Workspace scopes, approval modes and spending limits decide what it may do. Every tool call is recorded, with signed receipts you can verify offline.
 - **Updates itself.** A notice and one press, and the old version comes back if an update fails.
 - **New in 0.8.1:** answers that look in your files first, coding agents reading your VOOL memory (read-only, after one tick), a prompt cache for Claude and GPT keys, and one Privacy switch.
