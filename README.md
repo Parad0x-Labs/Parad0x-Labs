@@ -1,58 +1,65 @@
 <p align="center">
-  <a href="https://github.com/Parad0x-Labs/vool"><img src="https://raw.githubusercontent.com/Parad0x-Labs/vool/main/docs/assets/vool-flag-banner.png" alt="VOOL flag" width="100%" /></a>
+  <a href="https://github.com/Parad0x-Labs/vool"><img src="https://raw.githubusercontent.com/Parad0x-Labs/vool/main/docs/assets/vool-flag-banner.png" alt="VOOL Goblin v1.0 — Your machine, your agent" width="100%" /></a>
 </p>
 
 <h1 align="center">Parad0x Labs</h1>
 
-<p align="center"><img src="assets/tagline.svg" alt="Local-first AI agents. Your machine, your keys. Open source, MIT." width="560" /></p>
+<p align="center"><img src="assets/tagline.svg" alt="Local-first AI agents. Your machine, your keys. Open source, Apache-2.0." width="560" /></p>
 
-<p align="center"><strong>Open-source tools that keep your software, your AI and your money under your own control.</strong></p>
+<p align="center"><strong>Zero-bloat, cryptographic, local-first software that keeps your AI, your code, and your money under your own control.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Parad0x-Labs/vool"><img src="https://img.shields.io/badge/VOOL-0.8.1_beta-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="VOOL 0.8.1 beta" /></a>
+  <a href="https://github.com/Parad0x-Labs/vool"><img src="https://img.shields.io/badge/VOOL_Goblin-v1.0.0_Live-ea580c?style=for-the-badge&labelColor=1a1a1a" alt="VOOL Goblin v1.0.0" /></a>
   <a href="https://github.com/Parad0x-Labs/vool/stargazers"><img src="https://img.shields.io/github/stars/Parad0x-Labs/vool?style=for-the-badge&label=stars&labelColor=1a1a1a&color=eee8d5" alt="VOOL stars" /></a>
+  <a href="https://github.com/Parad0x-Labs/vool"><img src="https://img.shields.io/badge/0_npm_deps-~115_MiB_RAM-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="0 npm dependencies and ~115 MiB RAM" /></a>
+  <a href="https://vool.dev"><img src="https://img.shields.io/badge/Web-vool.dev-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="vool.dev" /></a>
   <a href="https://discord.gg/V9NkjP3Fzz"><img src="https://img.shields.io/badge/Discord-join-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="Discord" /></a>
   <a href="https://x.com/Parad0x_Labs"><img src="https://img.shields.io/badge/X-@Parad0x__Labs-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="X @Parad0x_Labs" /></a>
 </p>
 
 ---
 
-## VOOL: your machine, your agent
+## Flagship Release — [VOOL Goblin `v1.0`](https://github.com/Parad0x-Labs/vool) (`Apache-2.0`)
 
-[**VOOL**](https://github.com/Parad0x-Labs/vool) is a free, MIT-licensed personal agent that runs on your computer. It reads your projects, edits files, runs tests, researches the web and remembers what matters for next time. Start on a local model with no account or cloud key, or bring your own provider.
+<p align="center">
+  <a href="https://github.com/Parad0x-Labs/vool"><img src="https://raw.githubusercontent.com/Parad0x-Labs/vool/main/docs/assets/ui-workbench-hero.png" alt="VOOL Goblin v1.0 Desktop Workbench — Post-Quantum TLS, 93% KV Cache Hit, Inline PNG Hot-Edit" width="100%" /></a>
+</p>
 
-- **Gets more right.** On 250 sealed tasks against Hermes Agent 1.0, same model, graded blind: 203 to 151 on Claude Haiku 5.5, 204 to 112 on GPT 6 Luna, 209 to 180 on Claude Sonnet 5.5. VOOL never acted on a change without asking; Hermes Agent did 26 to 30 times per run. [Every run and every number](https://github.com/Parad0x-Labs/vool/blob/main/docs/benchmarks/README.md)
-- **You stay in charge.** Workspace scopes, approval modes and spending limits decide what it may do. Every tool call is recorded, with signed receipts you can verify offline.
-- **Updates itself.** A notice and one press, and the old version comes back if an update fails.
-- **New in 0.8.1:** answers that look in your files first, coding agents reading your VOOL memory (read-only, after one tick), a prompt cache for Claude and GPT keys, and one Privacy switch.
-- **New in 0.8:** a free private model picked for your computer, LM Studio and llama.cpp, the VOOL Companion app for Android, chat from Telegram and Discord, VOOL Browser with Tor, and plugins from the Skill Codex.
-- **Download 0.8.1 beta** for Mac (Apple Silicon and Intel), Linux and Android from the [latest release](https://github.com/Parad0x-Labs/vool/releases/latest).
+[**VOOL Goblin v1.0**](https://github.com/Parad0x-Labs/vool) is a clean-sheet, local-first AI personal assistant and coding workstation built on **pure Node.js 22 stdlib (`0` runtime `npm` dependencies, `<60K` LOC, `~115 MiB` RAM)** inside a native **`<43 MiB` Tauri v2 desktop app** for macOS (Apple Silicon & Intel) and Linux (Windows installer following shortly).
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool"><strong>vool</strong></a><br />The app: agent, memory, tools, and installers for Mac, Linux and the Android companion.</td>
-    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool-skills"><strong>vool-skills</strong></a><br />Plain-text skills that teach VOOL a task, written by the VOOL team.</td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/skill-codex-signer"><strong>skill-codex-signer</strong></a><br />Checks and signs skill uploads for VOOL, with the reasons for every refusal.</td>
-    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool-plugins"><strong>vool-plugins</strong></a><br />The plugin template and the rules VOOL 0.8 plugins follow.</td>
-  </tr>
-</table>
-
-## Agent payments and privacy on Solana
+- **Post-Quantum & Zero-Telemetry Security:** Negotiates hybrid Post-Quantum TLS (`X25519MLKEM768`) on cloud connections, verifies 2-click updates via **Ed25519 + `SHA-256` + Post-Quantum `SHA3-512`**, passes session tokens over `stdin` IPC (`0` tokens in `ps eww`), and emits **`0` unsolicited WAN packets on cold boot**.
+- **Byte-Exact KV Prompt Caching (`83.4%–97.2%` Hit Rate):** Built-in 21-family wire engine built **8 complete zero-dependency web apps across 8 model families (`56` sequential coding turns, `6.88M` tokens) for `$0.3487` total combined cloud spend** (`$0.0060` for a 7-turn app build on `tencent/hy4-flash`), while spending **`3.0×–12.5×` fewer tokens** and **`5×–10×` less RAM** than Hermes `v1.0.0` and OpenClaw `2026.12.6` on the [Sealed Phase B Competitive Holdout](https://github.com/Parad0x-Labs/vool/blob/main/docs/benchmarks/PHASE-B-COMPETITIVE-BENCHMARK.md).
+- **Self-Forged Seatbelt Skills (`0` Registry Poisoning):** Zero blind downloads from hijacked 3,000-skill community registries. VOOL writes and SHA-256 hash-pins its own zero-dependency local Skills & stdio MCP tools inside **macOS Apple Seatbelt**, backed by an **OS Keychain Blind Skill Vault** and fail-closed **Action PIN** (including Blind Burner Solana Wallets & x402 payment receipts).
+- **Chief-of-Staff PA + Universal `Hot-Edit` Compiler:** Cross-chat O(1) local `KYU` memory (`0%` cloud leakage under `exclude_all`), GPU-VRAM-aware Metal/MLX/NVIDIA `CUDA`/AMD `ROCm` local model advisor (`$0.00` offline), smart `PERM: YOLO` + lossless **SHA-256 Deletion Recovery Vault**, native reading/compiling/binary `Hot-Edit` for **PDF, Excel `.xlsx`, Word `.docx`, `SVG→PNG`, and `ZIP/TAR.GZ`**, and 8-language UI (`EN/ES/ZH/PT/DE/FR/JA/KO`).
+- **Download `v1.0.0`:** Grab signed macOS (`arm64` & `x64` `.dmg`) and Linux packages from [GitHub Releases](https://github.com/Parad0x-Labs/vool/releases/latest) or [vool.dev](https://vool.dev).
 
 <table>
   <tr>
-    <td width="33%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/dna-x402"><strong>dna-x402</strong></a><br />Payment rails for AI agents: x402 micropayments on Solana with netting, transfer and stream settlement, and on-chain receipt anchoring.</td>
-    <td width="33%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/Dark-Null-Protocol"><strong>Dark-Null-Protocol</strong></a><br />Privacy settlement for Solana with a published Groth16 proof stack: circuit, verifying key, Rust verifier and manifest.</td>
-    <td width="33%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/openclaw-skills"><strong>openclaw-skills</strong></a><br />Encrypted vault, ZK settlement archiving, x402 payment receipts, Agent Passport binding and Solana anchoring for agent runtimes.</td>
+    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool"><strong>Parad0x-Labs/vool</strong></a><br /><strong>VOOL Goblin v1.0</strong> — Zero-dep Node 22 + Tauri v2 AI personal &amp; coding workstation (`Apache-2.0`).</td>
+    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool/blob/main/docs/OPENROUTER-ENGINEERING-RULES.md"><strong>21-Family KV Prompt-Caching Engine</strong></a><br />Wire-level specification behind VOOL's `83.4%–97.2%` KV cache hits &amp; `$0.35` 8-app benchmark.</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool/blob/main/FOR-AI-AGENTS.md"><strong>Facts with Offline Proof</strong></a><br />Every PQ-TLS, Seatbelt, Recovery Vault &amp; zero-leak claim mapped to deterministic `node:test` verification commands.</td>
+    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool-legacy"><strong>Parad0x-Labs/vool-legacy</strong></a><br />Archived `0.8.x` Python beta codebase (superseded by the `v1.0` Goblin Engine).</td>
   </tr>
 </table>
-
-## Built with
-
-<p align="center"><img src="https://skillicons.dev/icons?i=py,ts,rust,linux,apple&theme=dark" alt="Python, TypeScript, Rust, Linux, macOS" /></p>
 
 ---
 
-<p align="center"><a href="https://x.com/Parad0x_Labs">X</a> · <a href="https://discord.gg/V9NkjP3Fzz">VOOL Discord</a> · <a href="https://t.me/Null_Parad0x">Telegram</a></p>
+## Agent Payments, Custody & Zero-Knowledge Privacy on Solana
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/dna-x402"><strong>dna-x402</strong></a><br />Payment rails for AI agents: x402 micropayments on Solana with netting, transfer &amp; stream settlement, and on-chain receipt anchoring.</td>
+    <td width="33%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/Dark-Null-Protocol"><strong>Dark-Null-Protocol</strong></a><br />Privacy settlement for Solana with a published Groth16 zero-knowledge proof stack: circuit, verifying key, Rust verifier, and manifest.</td>
+    <td width="33%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/openclaw-skills"><strong>openclaw-skills</strong></a><br />Encrypted vault, ZK settlement archiving, x402 payment receipts, Agent Passport binding, and Solana anchoring for agent runtimes.</td>
+  </tr>
+</table>
+
+## Built With
+
+<p align="center"><img src="https://skillicons.dev/icons?i=nodejs,js,rust,sqlite,linux,apple&theme=dark" alt="Node.js, JavaScript, Rust, SQLite, Linux, macOS" /></p>
+
+---
+
+<p align="center"><a href="https://vool.dev"><strong>vool.dev</strong></a> · <a href="https://x.com/Parad0x_Labs"><strong>X (@Parad0x_Labs)</strong></a> · <a href="https://discord.gg/V9NkjP3Fzz"><strong>VOOL Discord</strong></a> · <a href="https://t.me/Null_Parad0x"><strong>Telegram</strong></a></p>
