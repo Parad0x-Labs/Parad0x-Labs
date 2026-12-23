@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/Parad0x-Labs/vool"><img src="https://img.shields.io/badge/VOOL_Goblin-v1.0.0_Live-ea580c?style=for-the-badge&labelColor=1a1a1a" alt="VOOL Goblin v1.0.0" /></a>
+  <a href="https://github.com/Parad0x-Labs/vool/releases/latest"><img src="https://img.shields.io/github/downloads/Parad0x-Labs/vool/total?style=for-the-badge&label=downloads&labelColor=1a1a1a&color=ea580c" alt="VOOL total downloads" /></a>
   <a href="https://github.com/Parad0x-Labs/vool/stargazers"><img src="https://img.shields.io/github/stars/Parad0x-Labs/vool?style=for-the-badge&label=stars&labelColor=1a1a1a&color=eee8d5" alt="VOOL stars" /></a>
   <a href="https://github.com/Parad0x-Labs/vool"><img src="https://img.shields.io/badge/0_npm_deps-~115_MiB_RAM-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="0 npm dependencies and ~115 MiB RAM" /></a>
   <a href="https://vool.dev"><img src="https://img.shields.io/badge/Web-vool.dev-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="vool.dev" /></a>
