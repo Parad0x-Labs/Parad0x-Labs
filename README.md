@@ -36,12 +36,12 @@
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool"><strong>Parad0x-Labs/vool</strong></a><br /><strong>VOOL Goblin v1.0.5</strong> — Zero-dep Node 22 + Tauri v2 AI personal &amp; coding workstation (`Apache-2.0`) for macOS, Windows &amp; Linux.</td>
-    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool/blob/main/docs/OPENROUTER-ENGINEERING-RULES.md"><strong>21-Family KV Prompt-Caching Engine</strong></a><br />Wire-level specification behind VOOL's `83.4%–97.2%` KV cache hits &amp; `$0.35` 8-app benchmark.</td>
+    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool"><strong>Parad0x-Labs/vool</strong></a><br /><strong>VOOL Goblin v1.0.5</strong> — Zero-dep Node 22 + Tauri v2 AI personal &amp; coding workstation (<code>Apache-2.0</code>) for macOS, Windows &amp; Linux.</td>
+    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool/blob/main/docs/OPENROUTER-ENGINEERING-RULES.md"><strong>21-Family KV Prompt-Caching Engine</strong></a><br />Wire-level specification behind VOOL's <code>83.4%–97.2%</code> KV cache hits &amp; <code>$0.35</code> 8-app benchmark.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool/blob/main/FOR-AI-AGENTS.md"><strong>Facts with Offline Proof</strong></a><br />Every PQ-TLS, Seatbelt, Recovery Vault &amp; zero-leak claim mapped to deterministic `node:test` verification commands.</td>
-    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool-legacy"><strong>Parad0x-Labs/vool-legacy</strong></a><br />Archived `0.8.x` Python beta codebase (superseded by `VOOL Goblin v1.0.5`).</td>
+    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool/blob/main/FOR-AI-AGENTS.md"><strong>Facts with Offline Proof</strong></a><br />Every PQ-TLS, Seatbelt, Recovery Vault &amp; zero-leak claim mapped to deterministic <code>node:test</code> verification commands.</td>
+    <td width="50%" align="center" valign="middle"><a href="https://github.com/Parad0x-Labs/vool-legacy"><strong>Parad0x-Labs/vool-legacy</strong></a><br />Archived <code>0.8.x</code> Python beta codebase (superseded by <code>VOOL Goblin v1.0.5</code>).</td>
   </tr>
 </table>
 
