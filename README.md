@@ -26,13 +26,13 @@
   <a href="https://github.com/Parad0x-Labs/vool"><img src="https://raw.githubusercontent.com/Parad0x-Labs/vool/main/docs/assets/ui-workbench-hero.png" alt="VOOL Goblin v1.0 Desktop Workbench — Post-Quantum TLS, 93% KV Cache Hit, Inline PNG Hot-Edit" width="100%" /></a>
 </p>
 
-[**VOOL Goblin v1.0**](https://github.com/Parad0x-Labs/vool) is a clean-sheet, local-first AI personal assistant and coding workstation built on **pure Node.js 22 stdlib (`0` runtime `npm` dependencies, `<40K` core engine LOC across 30 ESM modules, `~115 MiB` RAM)** inside a native **`<43 MiB` Tauri v2 desktop app (`<700` LOC Rust shell)** for macOS (Apple Silicon & Intel) and Linux (Windows installer following shortly).
+[**VOOL Goblin v1.0**](https://github.com/Parad0x-Labs/vool) is a clean-sheet, local-first AI personal assistant and coding workstation built on **pure Node.js 22 stdlib (`0` runtime `npm` dependencies, `<40K` core engine LOC across 30 ESM modules, `~115 MiB` RAM)** inside a native **`<43 MiB` Tauri v2 desktop app (`<700` LOC Rust shell)** for **macOS (Apple Silicon & Intel), Windows 10/11 (`x64`), and Linux**.
 
 - **Post-Quantum & Zero-Telemetry Security:** Negotiates hybrid Post-Quantum TLS (`X25519MLKEM768`) on cloud connections, verifies 2-click updates via **Ed25519 + `SHA-256` + Post-Quantum `SHA3-512`**, passes session tokens over `stdin` IPC (`0` tokens in `ps eww`), and emits **`0` unsolicited WAN packets on cold boot**.
 - **Byte-Exact KV Prompt Caching (`83.4%–97.2%` Hit Rate):** Built-in 21-family wire engine built **8 complete zero-dependency web apps across 8 model families (`56` sequential coding turns, `6.88M` tokens) for `$0.3487` total combined cloud spend** (`$0.0060` for a 7-turn app build on `tencent/hy4-flash`), while spending **`3.0×–12.5×` fewer tokens** and **`5×–10×` less RAM** than Hermes `v1.0.0` and OpenClaw `2026.12.6` on the [Sealed Phase B Competitive Holdout](https://github.com/Parad0x-Labs/vool/blob/main/docs/benchmarks/PHASE-B-COMPETITIVE-BENCHMARK.md).
 - **Self-Forged Seatbelt Skills (`0` Registry Poisoning):** Zero blind downloads from hijacked 3,000-skill community registries. VOOL writes and SHA-256 hash-pins its own zero-dependency local Skills & stdio MCP tools inside **macOS Apple Seatbelt**, backed by an **OS Keychain Blind Skill Vault** and fail-closed **Action PIN** (including Blind Burner Solana Wallets & x402 payment receipts).
 - **Chief-of-Staff PA, In-Chat Action Cards & Universal `Hot-Edit`:** Native in-chat `vool-cards` interactive cutout decks (live char-counted drafts + clickable **Post / Redo / Skip** buttons) & null-origin sandboxed `.html` preview, Finder drag-and-drop & `Cmd+V` screenshot paste, cross-chat O(1) local `KYU` memory (`0%` cloud leak under `exclude_all`), GPU-VRAM-aware Metal/MLX/NVIDIA `CUDA`/AMD `ROCm` local advisor (`$0.00`), true `PERM: FULL YOLO` (75-step) + **SHA-256 Deletion Recovery Vault**, native **PDF / Excel `.xlsx` / Word `.docx` / `SVG→PNG` / `ZIP`** binary `Hot-Edit`, and 8-language UI.
-- **Download Latest (`v1.0.3`):** Grab signed macOS (`arm64` & `x64` `.dmg`) and Linux packages from [GitHub Releases](https://github.com/Parad0x-Labs/vool/releases/latest) or [vool.dev](https://vool.dev).
+- **Download Latest (`v1.0.4`):** Grab signed **macOS** (`arm64` & `x64` `.dmg`), **Windows 10/11** (`VOOL_1.0.4_x64-setup.exe` & portable `.zip`), and **Linux** packages from [GitHub Releases](https://github.com/Parad0x-Labs/vool/releases/latest) or [vool.dev](https://vool.dev).
 
 <table>
   <tr>
@@ -59,7 +59,7 @@
 
 ## Built With
 
-<p align="center"><img src="https://skillicons.dev/icons?i=nodejs,js,rust,sqlite,linux,apple&theme=dark" alt="Node.js, JavaScript, Rust, SQLite, Linux, macOS" /></p>
+<p align="center"><img src="https://skillicons.dev/icons?i=nodejs,js,rust,sqlite,linux,apple,windows&theme=dark" alt="Node.js, JavaScript, Rust, SQLite, Linux, macOS, Windows" /></p>
 
 ---
 
