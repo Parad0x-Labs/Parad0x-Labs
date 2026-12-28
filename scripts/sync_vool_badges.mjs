@@ -172,7 +172,7 @@ export function renderBadgeSvg({
     ? `<polygon points="0,-5.2 1.53,-1.68 5.35,-1.25 2.48,1.32 3.31,5.05 0,3.12 -3.31,5.05 -2.48,1.32 -5.35,-1.25 -1.53,-1.68" transform="translate(${starCx.toFixed(1)},${starCy.toFixed(1)})" fill="#fbbf24"/>`
     : '';
 
-  const aria = `${starIcon ? 'STAR ' : ''}${L}: ${V}`;
+  const aria = `${starIcon && !L.startsWith('STAR') ? 'STAR ' : ''}${L}: ${V}`;
   const clipId = `r${height}_${w}`;
 
   return [
