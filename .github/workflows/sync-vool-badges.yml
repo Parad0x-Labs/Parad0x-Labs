@@ -1,0 +1,36 @@
+name: Sync Live VOOL Badges
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-vool-badges
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh live VOOL release, stars, and total downloads SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync_vool_badges.mjs --org-dir .
+      - name: Commit updated SVGs if counts changed
+        run: |
+          if [ -n "$(git status --porcelain assets/badges/)" ]; then
+            git config user.name "sls_0x"
+            git config user.email "240776969+Parad0x-Labs@users.noreply.github.com"
+            git add assets/badges/
+            git commit -m "chore(badges): sync live VOOL stars & release downloads"
+            git push origin HEAD:main
+          fi
