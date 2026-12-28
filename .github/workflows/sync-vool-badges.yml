@@ -2,7 +2,7 @@ name: Sync Live VOOL Badges
 
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
