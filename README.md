@@ -9,9 +9,9 @@
 <p align="center"><strong>Zero-bloat, cryptographic, local-first software that keeps your AI, your code, and your money under your own control.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Parad0x-Labs/vool"><img src="assets/badges/badge-org-release.svg" height="28" alt="VOOL Goblin v1.1.1" /></a>
-  <a href="https://github.com/Parad0x-Labs/vool/stargazers"><img src="assets/badges/badge-org-stars.svg" height="28" alt="Star Parad0x-Labs/vool on GitHub" /></a>
-  <a href="https://github.com/Parad0x-Labs/vool/releases/latest"><img src="assets/badges/badge-downloads.svg" height="28" alt="VOOL total downloads" /></a>
+  <a href="https://github.com/Parad0x-Labs/vool"><img src="https://raw.githubusercontent.com/Parad0x-Labs/Parad0x-Labs/badges/assets/badges/badge-org-release.svg" height="28" alt="VOOL Goblin v1.1.1" /></a>
+  <a href="https://github.com/Parad0x-Labs/vool/stargazers"><img src="https://raw.githubusercontent.com/Parad0x-Labs/Parad0x-Labs/badges/assets/badges/badge-org-stars.svg" height="28" alt="Star Parad0x-Labs/vool on GitHub" /></a>
+  <a href="https://github.com/Parad0x-Labs/vool/releases/latest"><img src="https://raw.githubusercontent.com/Parad0x-Labs/Parad0x-Labs/badges/assets/badges/badge-downloads.svg" height="28" alt="VOOL total downloads" /></a>
   <a href="https://github.com/Parad0x-Labs/vool"><img src="assets/badges/badge-org-zerodeps.svg" height="28" alt="0 npm dependencies and ~115 MiB RAM" /></a><br />
   <a href="https://vool.dev"><img src="assets/badges/badge-org-web.svg" height="22" alt="vool.dev" /></a>
   <a href="https://discord.gg/V9NkjP3Fzz"><img src="assets/badges/badge-org-discord.svg" height="22" alt="Discord" /></a>

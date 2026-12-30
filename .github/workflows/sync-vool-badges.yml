@@ -21,17 +21,47 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - name: Fetch existing badges orphan branch (if any)
+        run: |
+          rm -rf /tmp/prev-badges /tmp/badges-out
+          mkdir -p /tmp/prev-badges /tmp/badges-out/assets/badges
+          if git ls-remote --exit-code --heads origin badges >/dev/null 2>&1; then
+            git fetch --depth=1 origin badges
+            git archive FETCH_HEAD | tar -x -C /tmp/prev-badges
+            echo "HAS_PREV=true" >> "$GITHUB_ENV"
+          else
+            echo "HAS_PREV=false" >> "$GITHUB_ENV"
+          fi
       - name: Refresh live VOOL release, stars, and total downloads SVGs & verify both READMEs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/sync_vool_badges.mjs --org-dir . --verify-readmes
-      - name: Commit updated SVGs if counts changed
         run: |
-          if [ -n "$(git status --porcelain assets/badges/)" ]; then
-            git config user.name "sls_0x"
-            git config user.email "240776969+Parad0x-Labs@users.noreply.github.com"
-            git add assets/badges/
-            git commit -m "chore(badges): sync live VOOL stars & release downloads"
-            git pull --rebase origin main
-            git push origin HEAD:main
+          PREV_ARG=""
+          if [ "$HAS_PREV" = "true" ] && [ -f /tmp/prev-badges/assets/badges/badge-downloads.svg ]; then
+            PREV_ARG="--prev-dir /tmp/prev-badges"
           fi
+          node scripts/sync_vool_badges.mjs --org-dir . $PREV_ARG --out-dir /tmp/badges-out/assets/badges --verify-readmes
+      - name: Force-push single orphan commit to badges branch if counts changed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CHANGED=false
+          if [ "$HAS_PREV" != "true" ] || [ ! -d /tmp/prev-badges/assets/badges ]; then
+            CHANGED=true
+          elif ! diff -rq /tmp/prev-badges/assets/badges /tmp/badges-out/assets/badges >/dev/null 2>&1; then
+            CHANGED=true
+          fi
+
+          if [ "$CHANGED" != "true" ]; then
+            echo "No badge changes detected; skipping push."
+            exit 0
+          fi
+
+          REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          cd /tmp/badges-out
+          git init -b badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/badges/
+          git commit -m "chore(badges): sync live VOOL stars & release downloads"
+          git push --force "$REMOTE_URL" HEAD:refs/heads/badges

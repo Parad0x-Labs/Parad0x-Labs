@@ -25,10 +25,12 @@ const opt = (k) => {
 const positionalDir = args[0] && !args[0].startsWith('--') ? path.resolve(args[0]) : null;
 const voolDir = opt('--vool-dir') ? path.resolve(opt('--vool-dir')) : positionalDir;
 const orgDir = opt('--org-dir') ? path.resolve(opt('--org-dir')) : null;
+const prevDir = opt('--prev-dir') ? path.resolve(opt('--prev-dir')) : null;
+const outDir = opt('--out-dir') ? path.resolve(opt('--out-dir')) : null;
 const verifyReadmes = hasFlag('--verify-readmes');
 const allowDecrease = hasFlag('--allow-decrease');
 
-const LIVE_BADGE_BASE = 'https://raw.githubusercontent.com/Parad0x-Labs/Parad0x-Labs/main/assets/badges/';
+const LIVE_BADGE_BASE = 'https://raw.githubusercontent.com/Parad0x-Labs/Parad0x-Labs/badges/assets/badges/';
 
 function getAuthHeaders() {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
@@ -149,8 +151,11 @@ async function verifyLiveReadmeWiring() {
     } else {
       const orgReadme = fs.readFileSync(orgReadmePath, 'utf8');
       for (const f of ['badge-org-release.svg', 'badge-org-stars.svg', 'badge-downloads.svg']) {
-        if (!orgReadme.includes(`assets/badges/${f}`)) {
-          errors.push(`Parad0x-Labs/Parad0x-Labs README.md is missing assets/badges/${f}`);
+        if (!orgReadme.includes(`${LIVE_BADGE_BASE}${f}`)) {
+          errors.push(`Parad0x-Labs/Parad0x-Labs README.md is NOT pointing to live ${LIVE_BADGE_BASE}${f}`);
+        }
+        if (orgReadme.includes(`src="assets/badges/${f}"`)) {
+          errors.push(`Parad0x-Labs/Parad0x-Labs README.md still references stale local assets/badges/${f}`);
         }
       }
       if (/img\.shields\.io\/github\//i.test(orgReadme)) {
@@ -284,8 +289,9 @@ function writeBadgesToDir(outDir, badgeMap) {
 const main = async () => {
   const { version, downloads, stars, releaseCount } = await fetchLiveCounts();
 
-  const prevOrgDownloads = orgDir
-    ? readPreviousDownloadCount(path.join(orgDir, 'assets/badges/badge-downloads.svg'))
+  const prevBaseDir = prevDir || orgDir;
+  const prevOrgDownloads = prevBaseDir
+    ? readPreviousDownloadCount(path.join(prevBaseDir, 'assets/badges/badge-downloads.svg'))
     : null;
   if (prevOrgDownloads != null && downloads < prevOrgDownloads && !allowDecrease) {
     throw new Error(
@@ -428,7 +434,12 @@ const main = async () => {
       ...voolStaticBadges,
     });
   }
-  if (orgDir) {
+  if (outDir) {
+    writeBadgesToDir(outDir, {
+      ...dynamicBadges,
+      ...orgStaticBadges,
+    });
+  } else if (orgDir) {
     writeBadgesToDir(path.join(orgDir, 'assets/badges'), {
       ...dynamicBadges,
       ...orgStaticBadges,
