@@ -17,14 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - name: Refresh live VOOL release, stars, and total downloads SVGs
+      - name: Refresh live VOOL release, stars, and total downloads SVGs & verify both READMEs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/sync_vool_badges.mjs --org-dir .
+        run: node scripts/sync_vool_badges.mjs --org-dir . --verify-readmes
       - name: Commit updated SVGs if counts changed
         run: |
           if [ -n "$(git status --porcelain assets/badges/)" ]; then
@@ -32,5 +32,6 @@ jobs:
             git config user.email "240776969+Parad0x-Labs@users.noreply.github.com"
             git add assets/badges/
             git commit -m "chore(badges): sync live VOOL stars & release downloads"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi

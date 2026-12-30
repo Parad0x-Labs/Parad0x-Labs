@@ -8,14 +8,15 @@
  * Chrome, Safari, Firefox, iOS, and Android with zero shields.io 520/524 failures.
  *
  * Usage:
- *   node render_readme_badges.mjs --vool-dir <dir> --org-dir <dir> [--version 1.0.9] [--downloads N] [--stars N]
- *   node render_readme_badges.mjs <vool_repo_dir> [--version 1.0.9] [--downloads N] [--stars N]
+ *   node sync_vool_badges.mjs --vool-dir <dir> --org-dir <dir> [--version 1.1.0] [--downloads N] [--stars N] [--verify-readmes] [--allow-decrease]
+ *   node sync_vool_badges.mjs <vool_repo_dir> [--version 1.1.0] [--downloads N] [--stars N]
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
+const hasFlag = (k) => args.includes(k);
 const opt = (k) => {
   const i = args.indexOf(k);
   return i > -1 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : null;
@@ -24,28 +25,30 @@ const opt = (k) => {
 const positionalDir = args[0] && !args[0].startsWith('--') ? path.resolve(args[0]) : null;
 const voolDir = opt('--vool-dir') ? path.resolve(opt('--vool-dir')) : positionalDir;
 const orgDir = opt('--org-dir') ? path.resolve(opt('--org-dir')) : null;
+const verifyReadmes = hasFlag('--verify-readmes');
+const allowDecrease = hasFlag('--allow-decrease');
 
-function queryGitHubJson(endpoint) {
+const LIVE_BADGE_BASE = 'https://raw.githubusercontent.com/Parad0x-Labs/Parad0x-Labs/main/assets/badges/';
+
+function getAuthHeaders() {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
-  if (token) {
-    // Pure Node fetch when running in GitHub Actions
-    throw new Error('USE_ASYNC_FETCH');
-  }
-  const out = execFileSync('gh', ['api', '--paginate', endpoint], { encoding: 'utf8' });
-  return JSON.parse(out);
+  return {
+    token,
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'parad0x-labs-badge-sync',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  };
 }
 
 async function fetchLiveCounts() {
-  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
-  const headers = {
-    Accept: 'application/vnd.github+json',
-    'User-Agent': 'parad0x-labs-badge-sync',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
+  const { token, headers } = getAuthHeaders();
 
   let stars = opt('--stars') != null ? Number(opt('--stars')) : null;
   let downloads = opt('--downloads') != null ? Number(opt('--downloads')) : null;
   let latestTagVersion = opt('--version');
+  let releaseCount = null;
 
   if (stars == null || downloads == null || !latestTagVersion) {
     if (token) {
@@ -56,12 +59,14 @@ async function fetchLiveCounts() {
 
       let page = 1;
       let dlSum = 0;
+      let relTotal = 0;
       let topTag = null;
       while (page <= 10) {
         const relRes = await fetch(`https://api.github.com/repos/Parad0x-Labs/vool/releases?per_page=100&page=${page}`, { headers });
         if (!relRes.ok) throw new Error(`GitHub releases API HTTP ${relRes.status}`);
         const rels = await relRes.json();
         if (!Array.isArray(rels) || rels.length === 0) break;
+        relTotal += rels.length;
         for (const r of rels) {
           if (!r.draft && !r.prerelease && !topTag && r.tag_name) topTag = String(r.tag_name).replace(/^v/i, '');
           for (const a of r.assets || []) dlSum += Number(a.download_count || 0);
@@ -69,6 +74,7 @@ async function fetchLiveCounts() {
         if (rels.length < 100) break;
         page += 1;
       }
+      releaseCount = relTotal;
       if (downloads == null) downloads = dlSum;
       if (!latestTagVersion && topTag) latestTagVersion = topTag;
     } else {
@@ -90,11 +96,86 @@ async function fetchLiveCounts() {
     }
   }
 
+  const version = String(latestTagVersion || '').replace(/^v/i, '').trim();
+  const dlNum = Number(downloads);
+  const starNum = Number(stars);
+
+  if (!/^\d+\.\d+\.\d+/.test(version)) {
+    throw new Error(`Invalid release version resolved from GitHub API: "${version}"`);
+  }
+  if (!Number.isFinite(dlNum) || dlNum <= 0) {
+    throw new Error(`Sanity check failed: resolved downloads=${dlNum} (expected > 0)`);
+  }
+  if (!Number.isFinite(starNum) || starNum < 0) {
+    throw new Error(`Sanity check failed: resolved stars=${starNum} (expected >= 0)`);
+  }
+
   return {
-    version: String(latestTagVersion || '1.0.9').replace(/^v/i, ''),
-    downloads: Number(downloads || 0),
-    stars: Number(stars || 0),
+    version,
+    downloads: dlNum,
+    stars: starNum,
+    releaseCount,
   };
+}
+
+function readPreviousDownloadCount(badgePath) {
+  if (!fs.existsSync(badgePath)) return null;
+  const svg = fs.readFileSync(badgePath, 'utf8');
+  const m = svg.match(/<title>DOWNLOADS:\s*([0-9,]+)<\/title>/i);
+  if (!m) return null;
+  const n = Number(m[1].replace(/,/g, ''));
+  return Number.isFinite(n) ? n : null;
+}
+
+async function fetchVoolMainReadme() {
+  const { token, headers } = getAuthHeaders();
+  if (token) {
+    const res = await fetch('https://api.github.com/repos/Parad0x-Labs/vool/contents/README.md?ref=main', { headers });
+    if (!res.ok) throw new Error(`Failed to fetch Parad0x-Labs/vool README.md (HTTP ${res.status})`);
+    const json = await res.json();
+    return Buffer.from(String(json.content || ''), 'base64').toString('utf8');
+  }
+  const b64 = execFileSync('gh', ['api', 'repos/Parad0x-Labs/vool/contents/README.md?ref=main', '--jq', '.content'], { encoding: 'utf8' });
+  return Buffer.from(b64.replace(/\s+/g, ''), 'base64').toString('utf8');
+}
+
+async function verifyLiveReadmeWiring() {
+  const errors = [];
+
+  if (orgDir) {
+    const orgReadmePath = path.join(orgDir, 'README.md');
+    if (!fs.existsSync(orgReadmePath)) {
+      errors.push(`Missing org README.md at ${orgReadmePath}`);
+    } else {
+      const orgReadme = fs.readFileSync(orgReadmePath, 'utf8');
+      for (const f of ['badge-org-release.svg', 'badge-org-stars.svg', 'badge-downloads.svg']) {
+        if (!orgReadme.includes(`assets/badges/${f}`)) {
+          errors.push(`Parad0x-Labs/Parad0x-Labs README.md is missing assets/badges/${f}`);
+        }
+      }
+      if (/img\.shields\.io\/github\//i.test(orgReadme)) {
+        errors.push('Parad0x-Labs/Parad0x-Labs README.md contains broken img.shields.io/github/* URL');
+      }
+    }
+  }
+
+  const voolReadme = await fetchVoolMainReadme();
+  for (const f of ['badge-release.svg', 'badge-stars.svg', 'badge-downloads.svg']) {
+    if (!voolReadme.includes(`${LIVE_BADGE_BASE}${f}`)) {
+      errors.push(`Parad0x-Labs/vool README.md is NOT pointing to live ${LIVE_BADGE_BASE}${f}`);
+    }
+    if (voolReadme.includes(`docs/assets/${f}`)) {
+      errors.push(`Parad0x-Labs/vool README.md still references stale local docs/assets/${f}`);
+    }
+  }
+  if (/img\.shields\.io\/github\//i.test(voolReadme)) {
+    errors.push('Parad0x-Labs/vool README.md contains broken img.shields.io/github/* URL');
+  }
+
+  if (errors.length > 0) {
+    throw new Error(`README live-badge wiring audit FAILED:\n- ${errors.join('\n- ')}`);
+  }
+  return true;
 }
 
 // Calibrated uppercase Verdana 10px advance widths (+ tracking) so textLength matches natural glyphs cleanly
@@ -201,7 +282,17 @@ function writeBadgesToDir(outDir, badgeMap) {
 }
 
 const main = async () => {
-  const { version, downloads, stars } = await fetchLiveCounts();
+  const { version, downloads, stars, releaseCount } = await fetchLiveCounts();
+
+  const prevOrgDownloads = orgDir
+    ? readPreviousDownloadCount(path.join(orgDir, 'assets/badges/badge-downloads.svg'))
+    : null;
+  if (prevOrgDownloads != null && downloads < prevOrgDownloads && !allowDecrease) {
+    throw new Error(
+      `Monotonic guard tripped: live downloads (${downloads}) < previous committed count (${prevOrgDownloads}). Pass --allow-decrease only if releases were intentionally deleted.`,
+    );
+  }
+
   const dlStr = Number(downloads).toLocaleString('en-US');
   const starStr = Number(stars).toLocaleString('en-US');
 
@@ -344,15 +435,42 @@ const main = async () => {
     });
   }
 
-  console.log(
-    JSON.stringify({
-      version,
-      downloads,
-      stars,
-      voolDir: voolDir || null,
-      orgDir: orgDir || null,
-    }),
-  );
+  let readmesVerified = false;
+  if (verifyReadmes) {
+    readmesVerified = await verifyLiveReadmeWiring();
+  }
+
+  const summary = {
+    version,
+    downloads,
+    prevDownloads: prevOrgDownloads,
+    deltaDownloads: prevOrgDownloads != null ? downloads - prevOrgDownloads : null,
+    stars,
+    releaseCount,
+    readmesVerified,
+    voolDir: voolDir || null,
+    orgDir: orgDir || null,
+  };
+
+  console.log(JSON.stringify(summary));
+
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const deltaStr = summary.deltaDownloads != null ? ` (${summary.deltaDownloads >= 0 ? '+' : ''}${summary.deltaDownloads})` : '';
+    fs.appendFileSync(
+      process.env.GITHUB_STEP_SUMMARY,
+      [
+        '### Live VOOL Badge Sync',
+        '',
+        '| Metric | Value |',
+        '| :--- | :--- |',
+        `| Latest Release | \`v${version}\` |`,
+        `| Total Downloads | **${dlStr}**${deltaStr} |`,
+        `| GitHub Stars | **${starStr}** |`,
+        `| Cross-Repo README Wiring | ${readmesVerified ? 'Verified (`Parad0x-Labs` + `vool`)' : 'Skipped'} |`,
+        '',
+      ].join('\n'),
+    );
+  }
 };
 
 main().catch((err) => {
